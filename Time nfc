@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <title>Israel Time</title>
+    <style>
+      body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: black; /* change to white if you like */
+        color: white;
+        font-family: monospace;
+        font-size: 5rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="clock"></div>
+    <script>
+      function updateClock() {
+        const now = new Date();
+        // Convert to Israel time (UTC+2 or UTC+3 depending DST)
+        // Create date in UTC then add offset for Jerusalem
+        const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+        const israelOffset = 2 * 60 * 60000; // +2 hours
+        const israelTime = new Date(utc + israelOffset);
+        
+        const hours = String(israelTime.getHours()).padStart(2, "0");
+        const minutes = String(israelTime.getMinutes()).padStart(2, "0");
+        const seconds = String(israelTime.getSeconds()).padStart(2, "0");
+        document.getElementById("clock").textContent = `${hours}:${minutes}:${seconds}`;
+      }
+      setInterval(updateClock, 1000);
+      updateClock();
+    </script>
+  </body>
+</html>
